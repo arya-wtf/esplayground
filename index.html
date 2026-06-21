@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:          #0b0b0d;
+      --surface:     #121215;
+      --surface2:    #18181c;
+      --border:      #1e1e24;
+      --border2:     #2a2a32;
+      --text:        #ede9e3;
+      --text-soft:   #9c9aa3;
+      --text-dim:    #3a3a44;
+      --gold:        #c9a86c;
+      --gold-glow:   rgba(201,168,108,0.12);
+      --gold-border: rgba(201,168,108,0.35);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* ── Header ─────────────────────────────────────────────────── */
+    .header {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .h-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+    }
+    .h-sep { width: 1px; height: 16px; background: var(--border2); }
+
+    .tabs { display: flex; gap: 4px; }
+    .tab {
+      padding: 6px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: var(--text-soft);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.12s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--gold);
+      border-color: var(--gold-border);
+      background: var(--gold-glow);
+    }
+    .h-badge {
+      margin-left: auto;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      border: 1px solid var(--border2);
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* ── View container ─────────────────────────────────────────── */
+    .view { display: none; height: calc(100vh - 52px); }
+    .view.active { display: flex; }
+
+    /* ── Left panel ─────────────────────────────────────────────── */
+    .left {
+      width: 400px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .brands-wrap { padding: 14px 14px 10px; border-bottom: 1px solid var(--border); }
+    .section-label {
+      font-size: 9px; font-weight: 600; letter-spacing: 0.18em;
+      color: var(--text-dim); margin-bottom: 10px;
+    }
+    .brands-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .brand-btn {
+      padding: 7px 10px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 5px; color: var(--text-soft); font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.04em; cursor: pointer; text-align: left; display: flex;
+      align-items: center; gap: 7px; transition: all 0.12s; font-family: 'Inter', sans-serif;
+    }
+    .brand-btn:hover { border-color: var(--gold-border); color: var(--text); }
+    .brand-btn.active { border-color: var(--gold); background: var(--gold-glow); color: var(--gold); }
+    .brand-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; flex-shrink: 0; opacity: 0.7; }
+
+    .prompt-wrap { flex: 1; display: flex; flex-direction: column; padding: 14px; gap: 10px; overflow: hidden; }
+    .prompt-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .prompt-tools { display: flex; gap: 6px; align-items: center; }
+    .char-count { font-size: 9px; color: var(--text-dim); letter-spacing: 0.06em; white-space: nowrap; }
+    .mini-btn {
+      display: flex; align-items: center; gap: 5px; padding: 4px 9px;
+      background: var(--surface); border: 1px solid var(--border2); border-radius: 5px;
+      color: var(--text-soft); font-size: 9px; font-weight: 600; letter-spacing: 0.08em;
+      cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.12s; white-space: nowrap;
+    }
+    .mini-btn:hover { border-color: var(--gold-border); color: var(--text); }
+    .mini-btn.copied { border-color: var(--gold); color: var(--gold); }
+    .prompt-box {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 7px;
+      color: var(--text); font-size: 11.5px; line-height: 1.7; padding: 13px 14px; resize: none;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace; overflow-y: auto;
+      transition: border-color 0.12s; scrollbar-width: thin; scrollbar-color: var(--border2) transparent;
+      white-space: pre-wrap;
+    }
+    .prompt-box:focus { outline: none; border-color: var(--gold-border); }
+
+    .hint-row { font-size: 9.5px; color: var(--text-dim); line-height: 1.6; letter-spacing: 0.02em; }
+    .hint-row b { color: var(--text-soft); font-weight: 600; }
+    code {
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 9px; color: var(--gold);
+      background: var(--surface); padding: 1px 5px; border-radius: 3px; border: 1px solid var(--border);
+    }
+
+    /* ── Right panel ─────────────────────────────────────────────── */
+    .right { flex: 1; display: flex; flex-direction: column; background: #080809; overflow: hidden; }
+    .view-bar {
+      height: 44px; border-bottom: 1px solid var(--border); display: flex; align-items: center;
+      padding: 0 20px; gap: 14px; flex-shrink: 0;
+    }
+    .view-indicator { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .view-brand { font-family: 'Playfair Display', serif; font-size: 13px; color: var(--text); }
+    .view-size {
+      font-size: 9px; letter-spacing: 0.14em; color: var(--text-dim);
+      border: 1px solid var(--border2); padding: 2px 7px; border-radius: 20px;
+    }
+    .view-status { font-size: 9.5px; font-weight: 500; letter-spacing: 0.16em; color: var(--text-dim); margin-left: auto; }
+    .dl-btn {
+      display: flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--surface);
+      border: 1px solid var(--border2); border-radius: 5px; color: var(--text-soft); font-size: 9.5px;
+      font-weight: 500; letter-spacing: 0.1em; cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: all 0.12s; text-decoration: none;
+    }
+    .dl-btn:hover { border-color: var(--gold-border); color: var(--text); }
+
+    /* Image canvas */
+    .canvas { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 28px; }
+    #genImg {
+      max-width: 100%; max-height: 100%; border-radius: 6px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.6), 0 0 0 1px var(--border);
+      object-fit: contain; animation: fadeIn 0.3s ease; cursor: zoom-in;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.99); } to { opacity: 1; transform: scale(1); } }
+
+    /* iframe preview */
+    .preview-frame { flex: 1; position: relative; overflow: hidden; background: #fff; }
+    .preview-frame iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    .preview-frame.dark { background: #0A0A0A; }
+
+    /* Zoom overlay */
+    .zoom-overlay {
+      position: fixed; inset: 0; background: rgba(5,5,6,0.94); display: none; align-items: center;
+      justify-content: center; z-index: 100; cursor: zoom-out; padding: 32px;
+    }
+    .zoom-overlay.show { display: flex; }
+    .zoom-overlay img { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 12px 64px rgba(0,0,0,0.8); }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="h-logo">STUDIO</div>
+    <div class="h-sep"></div>
+    <div class="tabs">
+      <button class="tab active" data-view="hero">HERO LIBRARY</button>
+      <button class="tab" data-view="founder">FULL LANDING PAGE</button>
+      <button class="tab" data-view="cobalt">CAROUSEL GEN</button>
+    </div>
+    <div class="h-badge" id="headerBadge">gpt-image-2 · 10 designs</div>
+  </div>
+
+  <!-- ════════════ VIEW 1 — HERO LIBRARY ════════════ -->
+  <div class="view active" id="view-hero">
+    <div class="left">
+      <div class="brands-wrap">
+        <div class="section-label">10 BRAND HEROES — CLICK TO VIEW</div>
+        <div class="brands-grid" id="brandsGrid"></div>
+      </div>
+      <div class="prompt-wrap">
+        <div class="prompt-header">
+          <div class="section-label">PROMPT — EDIT &amp; COPY TO REGENERATE</div>
+          <div class="prompt-tools">
+            <span class="char-count" id="heroChars">0 chars</span>
+            <button class="mini-btn" onclick="copyBox('heroPrompt', this)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              COPY
+            </button>
+          </div>
+        </div>
+        <textarea class="prompt-box" id="heroPrompt" spellcheck="false" placeholder="Select a brand above..."></textarea>
+        <div class="hint-row">
+          <b>To regenerate:</b> edit the prompt, hit <b>COPY</b>, update the matching prompt in
+          <code>generate.js</code>, delete the old PNG in <code>heroes/</code>, then run <code>node generate.js</code>.
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="view-bar">
+        <div class="view-indicator"></div>
+        <div class="view-brand" id="heroViewBrand">—</div>
+        <div class="view-size">1536 × 1024 · 16:9</div>
+        <div class="view-status" id="heroViewStatus">SELECT A DESIGN</div>
+        <a class="dl-btn" id="heroDlBtn" download>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          SAVE
+        </a>
+      </div>
+      <div class="canvas">
+        <img id="genImg" alt="Hero design" onclick="openZoom()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ VIEW 2 — FOUNDER LETTER ════════════ -->
+  <div class="view" id="view-founder">
+    <div class="left">
+      <div class="prompt-wrap" style="padding-top:14px;">
+        <div class="prompt-header">
+          <div class="section-label">FULL LANDING PAGE — COPY-PASTE DESIGN PROMPT (.md)</div>
+          <div class="prompt-tools">
+            <span class="char-count" id="founderChars">…</span>
+            <button class="mini-btn" onclick="copyBox('founderPrompt', this)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              COPY
+            </button>
+          </div>
+        </div>
+        <textarea class="prompt-box" id="founderPrompt" spellcheck="false">Loading prompt…</textarea>
+        <div class="hint-row">
+          <b>Editorial full-bleed publishing site.</b> Paste this DesignMD into your build agent to
+          generate the complete scrollable site → preview is live on the right.
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="view-bar">
+        <div class="view-indicator"></div>
+        <div class="view-brand">Full Landing Page</div>
+        <div class="view-size">LIVE SITE · FULL PAGE</div>
+        <div class="view-status">EDITORIAL HOMEPAGE</div>
+        <a class="dl-btn" href="founder-letter.html" target="_blank" rel="noopener">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          OPEN
+        </a>
+      </div>
+      <div class="preview-frame">
+        <iframe id="founderFrame" title="Founder Letter preview" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ VIEW 3 — COBALT CAROUSEL ════════════ -->
+  <div class="view" id="view-cobalt">
+    <div class="left">
+      <div class="prompt-wrap" style="padding-top:14px;">
+        <div class="prompt-header">
+          <div class="section-label">CAROUSEL GEN — COPY-PASTE BUILD PROMPT (.md)</div>
+          <div class="prompt-tools">
+            <span class="char-count" id="cobaltChars">…</span>
+            <button class="mini-btn" onclick="copyBox('cobaltPrompt', this)">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              COPY
+            </button>
+          </div>
+        </div>
+        <textarea class="prompt-box" id="cobaltPrompt" spellcheck="false">Loading prompt…</textarea>
+        <div class="hint-row">
+          <b>10-slide editorial carousel (1080×1350).</b> Open the live deck on the right and click
+          <b>Export all as JPEG</b> to download all 10 slides at 2× resolution.
+        </div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="view-bar">
+        <div class="view-indicator"></div>
+        <div class="view-brand">Carousel Gen</div>
+        <div class="view-size">10 SLIDES · 4:5 · JPEG EXPORT</div>
+        <div class="view-status">AKTIVBRAND DECK</div>
+        <a class="dl-btn" href="cobalt-carousel.html" target="_blank" rel="noopener">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          OPEN
+        </a>
+      </div>
+      <div class="preview-frame dark">
+        <iframe id="cobaltFrame" title="Cobalt Carousel preview" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom overlay (hero) -->
+  <div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+    <img id="zoomImg" alt="Hero design full" />
+  </div>
+
+  <!-- Prompt text embedded as JS so it works under file:// (fetch of local .md is blocked there) -->
+  <script src="prompts.js"></script>
+
+  <script>
+    /* ════════════ Tab switching ════════════ */
+    const badge = document.getElementById('headerBadge');
+    const badgeText = {
+      hero:    'gpt-image-2 · 10 designs',
+      founder: 'full landing page · full bleed',
+      cobalt:  'carousel gen · 1080×1350 · ×10'
+    };
+    let founderLoaded = false, cobaltLoaded = false;
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const v = tab.dataset.view;
+        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
+        document.getElementById('view-' + v).classList.add('active');
+        badge.textContent = badgeText[v];
+
+        /* Lazy-load iframes only when first opened */
+        if (v === 'founder' && !founderLoaded) {
+          document.getElementById('founderFrame').src = 'founder-letter.html';
+          founderLoaded = true;
+        }
+        if (v === 'cobalt' && !cobaltLoaded) {
+          document.getElementById('cobaltFrame').src = 'cobalt-carousel.html';
+          cobaltLoaded = true;
+        }
+      });
+    });
+
+    /* ════════════ Copy helper ════════════ */
+    function copyBox(id, btn) {
+      const txt = document.getElementById(id).value;
+      const label = btn.childNodes[btn.childNodes.length - 1];
+      const prev = label.textContent;
+      const flash = (msg, ok) => {
+        btn.classList.toggle('copied', ok);
+        label.textContent = ' ' + msg;
+        setTimeout(() => { btn.classList.remove('copied'); label.textContent = prev; }, 1400);
+      };
+      /* Never copy an error / loading placeholder */
+      if (!txt || txt.startsWith('Could not load') || txt.startsWith('Loading')) {
+        flash('NOT READY', false);
+        return;
+      }
+      navigator.clipboard.writeText(txt).then(() => flash('COPIED', true))
+        .catch(() => flash('COPY FAILED', false));
+    }
+
+    /* ════════════ Load .md prompts ════════════ */
+    /* Primary source: embedded strings from prompts.js (works under file:// AND http://).
+       Fallback: fetch the raw .md if the embedded var is somehow missing. */
+    async function loadMd(embedded, file, boxId, charId) {
+      const box  = document.getElementById(boxId);
+      const char = document.getElementById(charId);
+      const set  = (txt) => { box.value = txt; char.textContent = txt.length.toLocaleString() + ' chars'; };
+      if (typeof embedded === 'string' && embedded.length) { set(embedded); return; }
+      try {
+        const res = await fetch(encodeURI(file));
+        set(await res.text());
+      } catch (e) {
+        box.value = 'Could not load ' + file + ' — ' + e.message;
+      }
+    }
+    loadMd(window.FOUNDER_MD, 'Founder Letter — Editorial Authority Homepages DesignMD.md', 'founderPrompt', 'founderChars');
+    loadMd(window.COBALT_MD,  'Cobalt Carousel — Editorial carousel systems.md',          'cobaltPrompt', 'cobaltChars');
+
+    /* ════════════ HERO LIBRARY ════════════ */
+    const brands = [
+      { name: 'Atelier', slug: 'atelier', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: luxury real estate editorial / architectural property brand.
+
+Layout archetype: full-bleed architectural magazine cover.
+
+Composition first:
+
+- Full-bleed cinematic architectural interior/exterior image dominates the entire canvas.
+- Typography is integrated like a luxury magazine cover: oversized serif title crossing the image, elegant vertical captions, small navigation tucked into the edges.
+- No left-column marketing block. No image-right/copy-left split. No eyebrow/subheadline/two-button stack.
+- CTA should appear as one discreet editorial stamp or small pill in a corner, not two buttons.
+- Use asymmetry, cropping, negative space, and cover-design hierarchy.
+
+Palette: warm limestone, cream, black ink, aged gold, muted olive shadow.
+
+Typography: large readable editorial serif headline, refined sans for small UI.
+
+Copy to include legibly but minimally: "ATELIER", "Homes with a point of view", "View collection".
+
+Make it feel like an Awwwards-level architectural magazine homepage, structurally different from a normal SaaS hero.` },
+      { name: 'Orchard Signal', slug: 'orchard-signal', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: AI email marketing / lifecycle automation for premium brands.
+
+Layout archetype: botanical field-notes / layered notebook composition.
+
+Composition first:
+
+• Design the hero like an open field journal on a sunlit desk: layered botanical diagrams, email flow cards as paper tabs, stamped labels, handwritten-style annotations, soft data vines.
+• Text is distributed through the journal layout: title on a large paper sheet, nav as small index tabs, CTA as a red stamp or bookmark label.
+• No left-side copy block. No image-right split. No eyebrow/subheadline/two-button pattern.
+• The visual should feel like a living system map, not a marketing landing page.
+• Leave readable space, but make the composition work as an editorial object.
+
+Palette: ivory, parchment, sage, cranberry ink, espresso, faint brass.
+
+Typography: clear readable serif for main title, simple sans for labels.
+
+Copy to include legibly but minimally: "ORCHARD SIGNAL", "Email flows that grow", "Map the system".
+
+Make it Awwwards-level, airy, editorial, and structurally unique.` },
+      { name: 'Orbital', slug: 'orbital', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: AI automation agency / operations command system.
+
+Layout archetype: circular operations atlas / radial interface.
+
+Composition first:
+
+• The center of the hero is a large circular atlas/orbit map, like a premium mission table viewed from above.
+• Headline and labels curve around or anchor to the circle. Navigation can sit as a slim side rail or top-right coordinates.
+• CTA appears as a single compass tab / launch marker connected to the radial system.
+• No left-column marketing block. No image-right split. No eyebrow/subheadline/two-button stack.
+• Use the radial map as the actual layout grid.
+
+Palette: porcelain white, pale stone, cobalt blue, oxblood red, deep navy ink, chrome grey.
+
+Typography: readable editorial serif headline, precise technical sans labels.
+
+Copy to include legibly but minimally: "ORBITAL", "Automation has a map", "Build your atlas".
+
+Make it feel like a premium strategy atlas, not a dark SaaS dashboard.` },
+      { name: 'Verde', slug: 'verde', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: wellness / recovery / physical therapy clinic.
+
+Layout archetype: calm centered wellness monument.
+
+Composition first:
+
+• Create a serene centered composition: one sculptural recovery object/body silhouette/treatment table framed by soft architectural arches, natural light, and botanical shadows.
+• Headline is centered below or around the object like a gallery plaque, not a left-column block.
+• Navigation should be minimal and floating; CTA is a single calm appointment chip or card at the bottom center.
+• No two-button pattern. No image-right split. No standard SaaS hero.
+• Make the hero feel like a spa gallery installation meets medical trust.
+
+Palette: warm off-white, eucalyptus, mineral clay, soft taupe, charcoal text.
+
+Typography: readable warm serif headline, clean sans body.
+
+Copy to include legibly but minimally: "VERDE", "Recovery, designed around you", "Start assessment".
+
+Make it premium, calm, and structurally distinct.` },
+      { name: 'Northlane', slug: 'northlane', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: B2B SaaS command center / operations platform.
+
+Layout archetype: asymmetric product OS command surface.
+
+Composition first:
+
+• The hero should look like a live product operating system, not a marketing page.
+• Use an asymmetric app shell: vertical navigation rail, large command canvas, floating panels, top status bar, one embedded headline panel inside the product UI.
+• The copy should appear as part of the interface, not as an external left hero column.
+• CTA is a single command input/button inside the OS, such as "Run demo".
+• No eyebrow/subheadline/two-button stack. No decorative image-right composition.
+
+Palette: clean cloud white, graphite, icy blue, electric lime micro accents, soft grid lines.
+
+Typography: precise readable sans with optional serif headline inside a card.
+
+Copy to include legibly but minimally: "NORTHLANE", "Run the company from one surface", "Run demo".
+
+Make it feel like a premium product UI screenshot crossed with an Awwwards homepage.` },
+      { name: 'Monolith', slug: 'monolith', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: AI infrastructure / developer platform.
+
+Layout archetype: brutalist terminal poster / typography-led slab.
+
+Composition first:
+
+• Design it like a brutalist launch poster fused with a terminal screen.
+• Huge block typography dominates the canvas, partly cropped by the frame. System logs, code fragments, and grid coordinates become texture.
+• One heavy monolithic 3D server/object sits low or off-center, secondary to the typography.
+• Navigation is a raw command row or terminal menu, not a normal header.
+• CTA is a single terminal command line like "deploy --now", not buttons.
+• No left-side copy block, no image-right split, no polished SaaS two-button stack.
+
+Palette: bone white, black, acid green, warning orange, steel grey.
+
+Typography: brutal readable slab/serif or monospace hybrid, huge and clear.
+
+Copy to include legibly but minimally: "MONOLITH", "Infra for agents that ship", "deploy --now".
+
+Make it bold, weird, and codeable.` },
+      { name: 'Aurora House', slug: 'aurora-house', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: luxury retreat / hospitality brand.
+
+Layout archetype: cinematic retreat title card / horizon composition.
+
+Composition first:
+
+• Make it feel like the opening title card of an A24-style travel film.
+• Wide landscape horizon, cabin/retreat silhouette, atmospheric sky, gentle depth.
+• Title is centered or low across the horizon like film typography; nav can be tiny along the bottom edge or side.
+• CTA is a single understated reservation label or room-key tag.
+• No left-column copy block. No image-right split. No eyebrow/subheadline/buttons stack.
+• Let mood, horizon, and cinematic framing drive the layout.
+
+Palette: dawn peach, mist blue, pine shadow, warm cream, soft charcoal.
+
+Typography: elegant readable serif for title, small cinematic sans for navigation.
+
+Copy to include legibly but minimally: "AURORA HOUSE", "Stay where the sky slows down", "Reserve".
+
+Make it emotional, spacious, and structurally unlike the others.` },
+      { name: 'Civic Lab', slug: 'civic-lab', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: AI governance / policy / advisory firm.
+
+Layout archetype: government briefing wall / document grid.
+
+Composition first:
+
+• Design the hero like a high-end policy briefing wall: pinned documents, maps, redacted strips, stamps, charts, and civic architecture textures arranged in a disciplined grid.
+• The headline appears as a formal memo title or stamped document header, not a hero text block.
+• Navigation could be vertical document tabs or top archival labels.
+• CTA is a single stamped action label: "Request briefing".
+• No left-side marketing block, no image-right split, no two-button CTA pattern.
+• Use hierarchy like a briefing dossier, not SaaS.
+
+Palette: paper white, navy, civic red, institutional beige, black ink, muted blue-grey.
+
+Typography: readable authoritative serif, small bureaucratic sans/mono labels.
+
+Copy to include legibly but minimally: "CIVIC LAB", "Govern AI before it governs you", "Request briefing".
+
+Make it sophisticated, serious, and visually different.` },
+      { name: 'Velvet Commerce', slug: 'velvet-commerce', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: luxury fashion ecommerce.
+
+Layout archetype: fashion campaign ecommerce spread.
+
+Composition first:
+
+• Design like a high-fashion campaign spread, not a normal ecommerce homepage.
+• Large model/product photography fills most of the frame, with oversized typographic wordmark layered across it.
+• Product cards/prices appear as small gallery labels, not dashboard cards.
+• Navigation may be vertical along one side, like a fashion magazine spine.
+• CTA is a single boutique tag: "Shop the edit".
+• No left-copy/image-right layout. No eyebrow/subheadline/two buttons.
+
+Palette: deep burgundy, blush, black satin, cream, chrome highlight.
+
+Typography: expressive but readable fashion serif plus minimal sans labels.
+
+Copy to include legibly but minimally: "VELVET COMMERCE", "The winter edit", "Shop the edit".
+
+Make it luxurious, editorial, and structurally distinct.` },
+      { name: 'Signal Foundry', slug: 'signal-foundry', prompt: `Create ONE horizontal 16:9 website hero design reference, but DO NOT use a conventional website hero layout.
+
+Business: creative AI studio / content engine.
+
+Layout archetype: creator studio timeline / diagonal production board.
+
+Composition first:
+
+• Use a dynamic diagonal composition: storyboards, frames, prompt cards, render previews, timeline strips, and production notes move across the screen from bottom-left to top-right.
+• Headline is embedded into the production board as a large title card, not as a left-side text stack.
+• Navigation can be represented as small studio tabs or frame labels.
+• CTA is a single highlighted timeline marker: "Start a build".
+• No standard hero stack, no image-right split, no two-button pattern.
+• The design should feel like a working creative studio wall captured mid-production.
+
+Palette: black cherry, amber film light, cream paper, graphite, neon coral micro accents.
+
+Typography: readable cinematic serif for title cards, condensed sans/mono for production labels.
+
+Copy to include legibly but minimally: "SIGNAL FOUNDRY", "Turn ideas into moving systems", "Start a build".
+
+Make it energetic, premium, and clearly different from the other nine.` }
+    ];
+
+    const grid       = document.getElementById('brandsGrid');
+    const heroPrompt = document.getElementById('heroPrompt');
+    const heroChars  = document.getElementById('heroChars');
+    const heroBrand  = document.getElementById('heroViewBrand');
+    const heroStatus = document.getElementById('heroViewStatus');
+    const genImg     = document.getElementById('genImg');
+    const heroDlBtn  = document.getElementById('heroDlBtn');
+
+    brands.forEach((b, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'brand-btn';
+      btn.innerHTML = `<span class="brand-dot"></span>${b.name}`;
+      btn.addEventListener('click', () => selectBrand(i));
+      grid.appendChild(btn);
+    });
+
+    heroPrompt.addEventListener('input', () => {
+      heroChars.textContent = heroPrompt.value.length.toLocaleString() + ' chars';
+    });
+
+    function selectBrand(i) {
+      const b = brands[i];
+      document.querySelectorAll('.brand-btn').forEach((el, idx) => el.classList.toggle('active', idx === i));
+      heroPrompt.value = b.prompt;
+      heroChars.textContent = b.prompt.length.toLocaleString() + ' chars';
+      heroBrand.textContent  = b.name.toUpperCase();
+      heroStatus.textContent = 'LOADED';
+      genImg.src     = `heroes/${b.slug}.png`;
+      genImg.style.display = 'block';
+      heroDlBtn.href = `heroes/${b.slug}.png`;
+      heroDlBtn.download = `${b.slug}-hero.png`;
+    }
+
+    /* Zoom */
+    const zoomOverlay = document.getElementById('zoomOverlay');
+    const zoomImg     = document.getElementById('zoomImg');
+    function openZoom()  { zoomImg.src = genImg.src; zoomOverlay.classList.add('show'); }
+    function closeZoom() { zoomOverlay.classList.remove('show'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+
+    selectBrand(0);
+  </script>
+</body>
+</html>

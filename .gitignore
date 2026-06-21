@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+
+# Local preview / editor config
+.claude/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Env / secrets
+.env
+.env.*
